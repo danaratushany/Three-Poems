@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Songs Loader</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+        #songDisplay {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #333;
+            width: 400px;
+            background-color: #f3f3f3;
+        }
+        button {
+            margin-right: 10px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Song Loader</h2>
+
+<button onclick="loadSong('song1.json')">Load Song 1</button>
+<button onclick="loadSong('song2.json')">Load Song 2</button>
+<button onclick="loadSong('song3.json')">Load Song 3</button>
+
+<div id="songDisplay">Song will appear here...</div>
+
+<script>
+    function loadSong(songFile) {
+        fetch(songFile)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("songDisplay").innerHTML =
+                    `<h3>${data.title}</h3>
+                     <p><strong>Artist:</strong> ${data.artist}</p>
+                     <p><strong>Lyrics:</strong><br>${data.lyrics}</p>`;
+            })
+            .catch(err => {
+                document.getElementById("songDisplay").innerHTML =
+                    "Error loading the song.";
+                console.error(err);
+            });
+    }
+</script>
+
+</body>
+</html>
